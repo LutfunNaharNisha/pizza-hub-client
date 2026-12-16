@@ -1,6 +1,7 @@
 import FeaturedMenu from "@/components/home/FeaturedMenu";
+import PizzaCategories from "@/components/home/PizzaCategories";
 import Hero from "@/components/shared/Hero";
-import { featuredMenuItems } from "../../DummyData/data";
+import { featuredMenuItems, pizzaCategories } from "../../DummyData/data";
 
 export default async function Home() {
 	// const response = await fetch(
@@ -14,6 +15,7 @@ export default async function Home() {
 		<main>
 			<Hero />
 			<FeaturedMenu items={featuredMenuItems} />
+			<PizzaCategories categories={pizzaCategories} />
 		</main>
 	);
 }
