@@ -99,7 +99,7 @@ const Navbar = () => {
 						className="h-11 w-11 object-contain"
 					/>
 					<span className="text-2xl font-extrabold tracking-tight">
-						Pizza<span className="text-red-600">Hub</span>
+						Pizza<span className="text-primary">Hub</span>
 					</span>
 				</Link>
 
@@ -109,7 +109,7 @@ const Navbar = () => {
 						<Link
 							key={link.href}
 							href={link.href}
-							className="text-sm font-medium text-muted-foreground transition-colors hover:text-red-600"
+							className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
 						>
 							{link.label}
 						</Link>
@@ -179,7 +179,7 @@ const Navbar = () => {
 
 								<DropdownMenuItem
 									onClick={handleLogout}
-									className="cursor-pointer text-red-600 focus:text-red-600"
+									className="cursor-pointer text-primary focus:text-primary"
 								>
 									<LogOut className="mr-2 h-4 w-4" />
 									Logout
@@ -197,7 +197,7 @@ const Navbar = () => {
 
 							<Button
 								asChild
-								className="bg-red-600 hover:bg-red-700"
+								className="bg-primary hover:opacity-90"
 							>
 								<Link href="/register">Sign Up</Link>
 							</Button>
@@ -230,7 +230,7 @@ const Navbar = () => {
 								key={link.href}
 								href={link.href}
 								onClick={() => setMobileMenuOpen(false)}
-								className="text-sm font-medium text-muted-foreground hover:text-red-600"
+								className="text-sm font-medium text-muted-foreground hover:text-primary"
 							>
 								{link.label}
 							</Link>
@@ -309,7 +309,7 @@ const Navbar = () => {
 
 									<Button
 										asChild
-										className="bg-red-600 hover:bg-red-700"
+										className="bg-primary hover:opacity-90"
 									>
 										<Link
 											href="/register"

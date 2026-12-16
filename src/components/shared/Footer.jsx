@@ -42,7 +42,7 @@ const Footer = () => {
 								target="_blank"
 								rel="noopener noreferrer"
 								aria-label="Facebook"
-								className="rounded-full bg-zinc-800 p-2.5 transition hover:bg-red-600"
+								className="rounded-full bg-zinc-800 p-2.5 transition hover:bg-primary"
 							>
 								<FaFacebookF size={18} />
 							</a>
@@ -52,7 +52,7 @@ const Footer = () => {
 								target="_blank"
 								rel="noopener noreferrer"
 								aria-label="Instagram"
-								className="rounded-full bg-zinc-800 p-2.5 transition hover:bg-red-600"
+								className="rounded-full bg-zinc-800 p-2.5 transition hover:bg-primary"
 							>
 								<FaInstagram size={18} />
 							</a>
@@ -62,7 +62,7 @@ const Footer = () => {
 								target="_blank"
 								rel="noopener noreferrer"
 								aria-label="YouTube"
-								className="rounded-full bg-zinc-800 p-2.5 transition hover:bg-red-600"
+								className="rounded-full bg-zinc-800 p-2.5 transition hover:bg-primary"
 							>
 								<FaYoutube size={18} />
 							</a>

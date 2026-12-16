@@ -74,7 +74,7 @@ const Hero = () => {
 					<Button
 						asChild
 						size="lg"
-						className="h-12 w-full rounded-full bg-red-600 px-8 text-base font-semibold text-white shadow-lg shadow-red-600/20 transition-all hover:scale-105 hover:bg-red-700 sm:w-auto"
+						className="h-12 w-full rounded-full bg-primary px-8 text-base font-semibold text-white shadow-lg shadow-red-600/20 transition-all hover:scale-105 hover:opacity-90 sm:w-auto"
 					>
 						<Link
 							href="/menu"
