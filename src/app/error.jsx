@@ -3,68 +3,70 @@
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, Home, RefreshCw } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export default function Error({ error, reset }) {
-	const router = useRouter();
-
 	useEffect(() => {
 		console.error("Application error:", error);
 	}, [error]);
 
 	return (
-		<main className="min-h-screen bg-[#fffaf5] flex items-center justify-center px-6 py-16">
-			<div className="max-w-xl w-full text-center">
-				<div className="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-full bg-red-100">
-					<AlertTriangle
-						size={48}
-						strokeWidth={1.5}
-						className="text-red-500"
-					/>
+		<main className="flex min-h-[80vh] items-center justify-center bg-background px-4 py-16 text-foreground">
+			<div className="w-full max-w-lg text-center">
+				{/* Error Icon */}
+				<div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+					<AlertTriangle className="h-10 w-10" />
 				</div>
 
-				<p className="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-red-500">
+				<p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
 					Something went wrong
 				</p>
 
-				<h1 className="text-3xl sm:text-4xl font-black text-gray-900">
-					Oops! Something went wrong.
+				<h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
+					Oops! An unexpected error occurred.
 				</h1>
 
-				<p className="mx-auto mt-4 max-w-md leading-7 text-gray-500">
-					We couldn&apos;t complete your request. Don&apos;t worry,
-					your PizzaHub experience isn&apos;t ruined. Please try
-					again.
+				<p className="mx-auto mb-8 max-w-md text-sm leading-7 text-muted-foreground sm:text-base">
+					We couldn&apos;t complete your request. Something unexpected
+					happened. Please try again or return to the homepage.
 				</p>
 
-				<div className="mt-9 flex flex-col sm:flex-row justify-center gap-3">
+				{/* Actions */}
+				<div className="flex flex-col justify-center gap-3 sm:flex-row">
 					<Button
 						onClick={() => reset()}
-						className="h-12 rounded-full bg-orange-500 px-7 hover:bg-orange-600"
+						className="h-12 gap-2 bg-primary px-6 text-primary-foreground hover:opacity-90 flex items-center"
 					>
-						<RefreshCw className="mr-2 h-4 w-4" />
+						<RefreshCw className="h-4 w-4 shrink-0" />
 						Try Again
 					</Button>
 
 					<Button
 						asChild
 						variant="outline"
-						className="h-12 rounded-full px-7 flex items-center gap-2"
+						className="h-12 gap-2 border-border px-6 hover:bg-accent"
 					>
 						<Link
 							href="/"
-							className="flex items-center gap-1"
+							className="flex items-center gap-2"
 						>
-							<Home className="mr-2 h-4 w-4 shrink-0" />
+							<Home className="h-4 w-4 shrink-0" />
 							Back to Home
 						</Link>
 					</Button>
 				</div>
 
-				<p className="mt-12 text-sm text-gray-400">
-					Thanks for your patience. The PizzaHub team is on it!
-				</p>
+				{/* Development Error Details */}
+				{process.env.NODE_ENV === "development" && error?.message && (
+					<div className="mt-10 rounded-xl border border-border bg-card p-4 text-left">
+						<p className="mb-2 text-sm font-semibold text-foreground">
+							Development Error
+						</p>
+						<p className="wrap-break-word text-xs leading-6 text-muted-foreground">
+							{error.message}
+						</p>
+					</div>
+				)}
 			</div>
 		</main>
 	);
