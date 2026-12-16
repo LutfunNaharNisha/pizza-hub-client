@@ -19,6 +19,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "react-hot-toast";
+import { FcGoogle } from "react-icons/fc";
 
 export default function RegisterPage() {
 	const router = useRouter();
@@ -318,11 +319,9 @@ export default function RegisterPage() {
 							variant="outline"
 							disabled={loading}
 							onClick={handleGoogleSignUp}
-							className="h-12 w-full gap-3"
+							className="h-12 w-full gap-3 border-border font-medium hover:bg-accent"
 						>
-							<span className="text-lg font-bold text-blue-600">
-								G
-							</span>
+							<FcGoogle className="h-5 w-5" />
 							Continue with Google
 						</Button>
 

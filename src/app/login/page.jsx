@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
+import { FcGoogle } from "react-icons/fc";
 
 export default function LoginPage() {
 	const router = useRouter();
@@ -260,11 +261,9 @@ export default function LoginPage() {
 							variant="outline"
 							disabled={loading}
 							onClick={handleGoogleLogin}
-							className="h-12 w-full gap-3"
+							className="h-12 w-full gap-3 border-border font-medium hover:bg-accent"
 						>
-							<span className="text-lg font-bold text-blue-600">
-								G
-							</span>
+							<FcGoogle className="h-5 w-5" />
 							Continue with Google
 						</Button>
 
