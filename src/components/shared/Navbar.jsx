@@ -19,6 +19,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
+import ThemeToggle from "@/components/shared/ThemeToggle";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -117,6 +118,7 @@ const Navbar = () => {
 
 				{/* Desktop Authentication */}
 				<div className="hidden items-center gap-3 md:flex">
+					<ThemeToggle />
 					{isPending ? (
 						<div className="h-9 w-24 animate-pulse rounded-md bg-muted" />
 					) : user ? (
@@ -235,6 +237,7 @@ const Navbar = () => {
 						))}
 
 						<div className="border-t pt-4">
+							<ThemeToggle />
 							{isPending ? (
 								<div className="h-9 w-full animate-pulse rounded-md bg-muted" />
 							) : user ? (
