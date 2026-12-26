@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#EA580C"/>
+  <circle cx="32" cy="32" r="21" fill="#E8A33D"/>
+  <circle cx="32" cy="32" r="17" fill="#FFC93C"/>
+  <circle cx="27" cy="27" r="3.6" fill="#C0392B"/>
+  <circle cx="38" cy="30" r="3.6" fill="#C0392B"/>
+  <circle cx="31" cy="39" r="3.6" fill="#C0392B"/>
+  <ellipse cx="35" cy="36" rx="3" ry="1.8" fill="#5BA829" transform="rotate(-25 35 36)"/>
+</svg>

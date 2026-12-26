@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Pizza image placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF7E8"/>
+      <stop offset="1" stop-color="#FFE3C2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="400" cy="255" r="165" fill="#E9E4DA"/>
+  <circle cx="400" cy="255" r="150" fill="#E8A33D"/>
+  <circle cx="400" cy="255" r="128" fill="#FFC93C"/>
+  <circle cx="355" cy="215" r="21" fill="#C0392B"/>
+  <circle cx="440" cy="205" r="21" fill="#C0392B"/>
+  <circle cx="405" cy="285" r="21" fill="#C0392B"/>
+  <circle cx="345" cy="300" r="18" fill="#C0392B"/>
+  <circle cx="455" cy="290" r="18" fill="#C0392B"/>
+  <ellipse cx="395" cy="240" rx="14" ry="8" fill="#5BA829" transform="rotate(-25 395 240)"/>
+  <ellipse cx="435" cy="320" rx="14" ry="8" fill="#5BA829" transform="rotate(20 435 320)"/>
+  <ellipse cx="340" cy="260" rx="12" ry="7" fill="#5BA829" transform="rotate(35 340 260)"/>
+  <text x="400" y="485" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#9A3412">PizzaHub</text>
+  <text x="400" y="522" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#A8A29E">Image coming soon</text>
+</svg>
