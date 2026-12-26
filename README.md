@@ -93,6 +93,22 @@ Seed demo data (optional, from the server folder): `npm run seed` — creates
 admin/vendor/premium-vendor/customer accounts (password `PizzaHub123`) plus
 menu items, orders and a transaction.
 
+### Demo Login Credentials
+
+After running `npm run seed` once (from `../pizza-hub-server`), sign in with:
+
+| Role | Email | Password | Notes |
+|---|---|---|---|
+| Admin | `admin@pizzahub.com` | `PizzaHub123` | Full Admin Dashboard |
+| Vendor (Free) | `vendor@pizzahub.com` | `PizzaHub123` | Tony's Slice House (Riverside) |
+| Vendor (Premium) | `premium.vendor@pizzahub.com` | `PizzaHub123` | Bella Forno (Downtown) — Premium badge, featured items |
+| Customer | `customer@pizzahub.com` | `PizzaHub123` | Carol Customer |
+| Customer | `customer2@pizzahub.com` | `PizzaHub123` | Dan Diner |
+
+> Demo accounts only — run `npm run seed` in the server folder first if
+> signing in fails, and don't use these credentials in a real production
+> deployment beyond evaluation.
+
 ### Scripts
 
 | Command | Description |
