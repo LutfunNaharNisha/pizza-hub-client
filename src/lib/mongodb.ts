@@ -8,7 +8,12 @@ declare global {
 export function getMongoClientInstance(): MongoClient {
   if (!process.env.MONGODB_URI) throw new Error("MONGODB_URI is not set");
   if (!global._mongoClient) {
-    global._mongoClient = new MongoClient(process.env.MONGODB_URI, { maxPoolSize: 10 });
+    // Fail fast (5s) so Vercel functions return errors instead of timing out.
+    global._mongoClient = new MongoClient(process.env.MONGODB_URI, {
+      maxPoolSize: 10,
+      serverSelectionTimeoutMS: 5000,
+      connectTimeoutMS: 5000,
+    });
   }
   return global._mongoClient;
 }
