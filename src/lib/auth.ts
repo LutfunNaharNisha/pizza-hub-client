@@ -8,7 +8,9 @@ const appUrl = (process.env.NEXT_PUBLIC_APP_URL || process.env.BETTER_AUTH_URL |
 
 export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
-  baseURL: process.env.BETTER_AUTH_URL,
+  // Normalize: a trailing slash or missing value here causes
+  // "Invalid origin" failures on Vercel deployments.
+  baseURL: appUrl,
   database: mongodbAdapter(getDbInstance(), {
     client: getMongoClientInstance(),
     transaction: false,
@@ -39,7 +41,15 @@ export const auth = betterAuth({
         },
       }
     : {}),
-  trustedOrigins: [appUrl, "http://localhost:3000", "http://127.0.0.1:3000"],
+  // Wildcard covers Vercel production alias + deployment/preview URLs
+  // (e.g. pizza-hub-client.vercel.app AND pizza-hub-client-<hash>-team.vercel.app),
+  // which otherwise intermittently fail with "Invalid origin".
+  trustedOrigins: [
+    appUrl,
+    "https://*.vercel.app",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+  ],
   user: {
     // Business collections: Better Auth owns `users` (mapped below),
     // `session`, `account`, `verification`, `jwks`. Our API adds
