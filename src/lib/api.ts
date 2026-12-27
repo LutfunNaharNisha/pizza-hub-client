@@ -1,7 +1,5 @@
 "use client";
 
-import { authClient } from "./auth-client";
-
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/$/, "");
 
 let cachedToken: { token: string; exp: number } | null = null;
@@ -18,8 +16,15 @@ function decodeExp(token: string): number {
 export async function getApiToken(force = false): Promise<string | null> {
   if (!force && cachedToken && cachedToken.exp > Date.now() + 30_000) return cachedToken.token;
   try {
-    const res: any = await (authClient as any).jwt.getToken();
-    const token: string | undefined = res?.data?.token;
+    // NOTE: fetch the JWT endpoint directly. In better-auth 1.7 the
+    // jwtClient() plugin exposes no getToken() action (only jwks()), and
+    // calling authClient.jwt.getToken() hits a non-existent
+    // /api/auth/jwt/get-token route (404). The real server endpoint is
+    // GET /api/auth/token, authenticated by the session cookie.
+    const res = await fetch("/api/auth/token", { credentials: "include" });
+    if (!res.ok) return null;
+    const data = await res.json().catch(() => null);
+    const token: string | undefined = data?.token;
     if (token) cachedToken = { token, exp: decodeExp(token) };
     return token || null;
   } catch {
