@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2, Pizza } from "lucide-react";
 import { toast } from "sonner";
@@ -21,6 +21,14 @@ function SignInInner() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [googleEnabled, setGoogleEnabled] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/public-config", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => setGoogleEnabled(Boolean(d?.google)))
+      .catch(() => setGoogleEnabled(false));
+  }, []);
 
   const callbackUrl = searchParams.get("callbackUrl") || searchParams.get("next");
 
@@ -61,8 +69,12 @@ function SignInInner() {
           <CardDescription>Welcome back — your pizza is waiting.</CardDescription>
         </CardHeader>
         <CardContent>
-          <GoogleButton onClick={handleGoogle} loading={googleLoading} disabled={loading} />
-          <div className="my-4 flex items-center gap-3 text-xs text-stone-400"><span className="h-px flex-1 bg-stone-200 dark:bg-stone-700" />or<span className="h-px flex-1 bg-stone-200 dark:bg-stone-700" /></div>
+          {googleEnabled && (
+            <>
+              <GoogleButton onClick={handleGoogle} loading={googleLoading} disabled={loading} />
+              <div className="my-4 flex items-center gap-3 text-xs text-stone-400"><span className="h-px flex-1 bg-stone-200 dark:bg-stone-700" />or<span className="h-px flex-1 bg-stone-200 dark:bg-stone-700" /></div>
+            </>
+          )}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>

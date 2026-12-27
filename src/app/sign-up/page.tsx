@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Loader2, Pizza, Store, User, X } from "lucide-react";
 import { toast } from "sonner";
@@ -27,6 +27,14 @@ export default function SignUpPage() {
   const [preview, setPreview] = useState<string>("");
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [googleEnabled, setGoogleEnabled] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/public-config", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => setGoogleEnabled(Boolean(d?.google)))
+      .catch(() => setGoogleEnabled(false));
+  }, []);
 
   const handleGoogle = async () => {
     setGoogleLoading(true);
@@ -84,8 +92,12 @@ export default function SignUpPage() {
           <CardDescription>Join PizzaHub as a customer or a restaurant vendor.</CardDescription>
         </CardHeader>
         <CardContent>
-          <GoogleButton onClick={handleGoogle} loading={googleLoading} disabled={loading} />
-          <div className="my-4 flex items-center gap-3 text-xs text-stone-400"><span className="h-px flex-1 bg-stone-200 dark:bg-stone-700" />or<span className="h-px flex-1 bg-stone-200 dark:bg-stone-700" /></div>
+          {googleEnabled && (
+            <>
+              <GoogleButton onClick={handleGoogle} loading={googleLoading} disabled={loading} />
+              <div className="my-4 flex items-center gap-3 text-xs text-stone-400"><span className="h-px flex-1 bg-stone-200 dark:bg-stone-700" />or<span className="h-px flex-1 bg-stone-200 dark:bg-stone-700" /></div>
+            </>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
