@@ -10,19 +10,22 @@ This folder is the frontend. The Express backend lives in
 [`../pizza-hub-server`](../pizza-hub-server) — **both must run** (or be
 deployed) for the app to work, and they share one MongoDB database.
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-PizzaHub-D4FF00?style=for-the-badge&logo=vercel&logoColor=black)](https://pizza-hub-client-ruddy.vercel.app/)
+[![Live API](https://img.shields.io/badge/Live_API-PizzaHub-D4FF00?style=for-the-badge&logo=vercel&logoColor=black)](https://pizza-hub-server-beta.vercel.app/)
+
 ---
 
 ## Tech stack
 
-| Area | Choice |
-|---|---|
-| Framework | Next.js 16 (App Router, `src/`, Turbopack), React 19, TypeScript |
-| Styling/UI | Tailwind CSS v4, shadcn-style components (`src/components/ui`) |
-| Auth | **Better Auth on the frontend** (`src/app/api/auth/[...all]`, MongoDB adapter, JWT plugin, optional Google OAuth) |
+| Area        | Choice                                                                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Framework   | Next.js 16 (App Router, `src/`, Turbopack), React 19, TypeScript                                                         |
+| Styling/UI  | Tailwind CSS v4, shadcn-style components (`src/components/ui`)                                                           |
+| Auth        | **Better Auth on the frontend** (`src/app/api/auth/[...all]`, MongoDB adapter, JWT plugin, optional Google OAuth)        |
 | Backend API | Separate Express server; this app sends Better Auth JWTs (`Authorization: Bearer …`) which the backend verifies via JWKS |
-| Images | `next/image` everywhere (via `SafeImage` with a local placeholder fallback); uploads go to **ImgBB** |
-| Payments | Stripe Checkout (backend-created sessions, webhook-verified) |
-| Extras | Framer Motion animations, `next-themes` dark/light mode, Sonner toasts, Lucide icons |
+| Images      | `next/image` everywhere (via `SafeImage` with a local placeholder fallback); uploads go to **ImgBB**                     |
+| Payments    | Stripe Checkout (backend-created sessions, webhook-verified)                                                             |
+| Extras      | Framer Motion animations, `next-themes` dark/light mode, Sonner toasts, Lucide icons                                     |
 
 ## Features
 
@@ -69,15 +72,15 @@ pizza-hub-client/
 
 Copy `.env.example` to `.env.local`:
 
-| Variable | Required | Description |
-|---|---|---|
-| `MONGODB_URI` | ✅ | Same Atlas DB as the server. Network Access must allow `0.0.0.0/0` for Vercel. |
-| `BETTER_AUTH_SECRET` | ✅ | Long random secret (≥ 32 chars). |
-| `BETTER_AUTH_URL` | ✅ | Public URL of **this** app (`http://localhost:3000` locally). The backend fetches JWKS from `<BETTER_AUTH_URL>/api/auth/jwks`. |
-| `NEXT_PUBLIC_APP_URL` | ✅ | Same as above (trusted origins). |
-| `NEXT_PUBLIC_API_URL` | ✅ | Backend base URL (`http://localhost:5000` locally; deployed server URL in prod). Baked in at build time — changing it needs a rebuild/redeploy. |
-| `NEXT_PUBLIC_IMGBB_API_KEY` | 🔶 | ImgBB key for menu-item uploads. Without it, uploads fall back to data-URL previews. |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | 🔶 | Enables Google sign-in. Redirect URI: `<BETTER_AUTH_URL>/api/auth/callback/google`. |
+| Variable                                    | Required | Description                                                                                                                                     |
+| ------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MONGODB_URI`                               | ✅       | Same Atlas DB as the server. Network Access must allow `0.0.0.0/0` for Vercel.                                                                  |
+| `BETTER_AUTH_SECRET`                        | ✅       | Long random secret (≥ 32 chars).                                                                                                                |
+| `BETTER_AUTH_URL`                           | ✅       | Public URL of **this** app (`http://localhost:3000` locally). The backend fetches JWKS from `<BETTER_AUTH_URL>/api/auth/jwks`.                  |
+| `NEXT_PUBLIC_APP_URL`                       | ✅       | Same as above (trusted origins).                                                                                                                |
+| `NEXT_PUBLIC_API_URL`                       | ✅       | Backend base URL (`http://localhost:5000` locally; deployed server URL in prod). Baked in at build time — changing it needs a rebuild/redeploy. |
+| `NEXT_PUBLIC_IMGBB_API_KEY`                 | 🔶       | ImgBB key for menu-item uploads. Without it, uploads fall back to data-URL previews.                                                            |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | 🔶       | Enables Google sign-in. Redirect URI: `<BETTER_AUTH_URL>/api/auth/callback/google`.                                                             |
 
 ## Run locally
 
@@ -97,13 +100,13 @@ menu items, orders and a transaction.
 
 After running `npm run seed` once (from `../pizza-hub-server`), sign in with:
 
-| Role | Email | Password | Notes |
-|---|---|---|---|
-| Admin | `admin@pizzahub.com` | `PizzaHub123` | Full Admin Dashboard |
-| Vendor (Free) | `vendor@pizzahub.com` | `PizzaHub123` | Tony's Slice House (Riverside) |
+| Role             | Email                         | Password      | Notes                                                  |
+| ---------------- | ----------------------------- | ------------- | ------------------------------------------------------ |
+| Admin            | `admin@pizzahub.com`          | `PizzaHub123` | Full Admin Dashboard                                   |
+| Vendor (Free)    | `vendor@pizzahub.com`         | `PizzaHub123` | Tony's Slice House (Riverside)                         |
 | Vendor (Premium) | `premium.vendor@pizzahub.com` | `PizzaHub123` | Bella Forno (Downtown) — Premium badge, featured items |
-| Customer | `customer@pizzahub.com` | `PizzaHub123` | Carol Customer |
-| Customer | `customer2@pizzahub.com` | `PizzaHub123` | Dan Diner |
+| Customer         | `customer@pizzahub.com`       | `PizzaHub123` | Carol Customer                                         |
+| Customer         | `customer2@pizzahub.com`      | `PizzaHub123` | Dan Diner                                              |
 
 > Demo accounts only — run `npm run seed` in the server folder first if
 > signing in fails, and don't use these credentials in a real production
@@ -111,12 +114,12 @@ After running `npm run seed` once (from `../pizza-hub-server`), sign in with:
 
 ### Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Development server |
-| `npm run build` | Production build |
+| Command         | Description                |
+| --------------- | -------------------------- |
+| `npm run dev`   | Development server         |
+| `npm run build` | Production build           |
 | `npm run start` | Serve the production build |
-| `npm run lint` | Next.js lint |
+| `npm run lint`  | Next.js lint               |
 
 ## Deploy on Vercel
 
